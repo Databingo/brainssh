@@ -50,10 +50,12 @@ func main() {
 	privateKeyPEM := pem.EncodeToMemory(pemKey)
 	publicKeyBytes := ssh.MarshalAuthorizedKey(publicKey)
 
-	homeDir := os.Getenv("HOME")
+	//homeDir := os.Getenv("HOME")
+	homeDir, _ := os.UserHomeDir()
 	if homeDir == "" {
 		homeDir = "/root"
 	}
+	os.MkdirAll(filepath.Join(homeDir, ".ssh"), 0700)
 
 	keyName := "id_ed25519_" + hex.EncodeToString(pubKey[:4])
 	pri := filepath.Join(homeDir, ".ssh", keyName)
